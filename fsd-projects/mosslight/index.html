@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101812" />
+    <title>Mosslight: Echoes Below</title>
+    <link rel="stylesheet" href="game.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="back-link" href="../../portfolio.html">← Portfolio</a>
+        <span class="chapter-label">A LITTLE TURN-BASED RPG</span>
+        <span class="save-label"><span class="save-dot"></span> NO SAVE NEEDED</span>
+      </header>
+
+      <section class="game-card" aria-label="Mosslight game">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">THE UNDERGARDEN · A SMALL ADVENTURE</p>
+            <h1>Mosslight</h1>
+          </div>
+            <p class="heading-note">Explore the hollow.<br />Choose your own path.</p>
+        </div>
+
+        <div class="battle-scene">
+          <div class="scene-stars" aria-hidden="true"></div>
+          <div class="firefly firefly-one" aria-hidden="true"></div>
+          <div class="firefly firefly-two" aria-hidden="true"></div>
+          <div class="moss-ground" aria-hidden="true"></div>
+          <div id="wick-art" class="creature" role="img" aria-label="A small lantern moth named Wick">
+            <span class="moth-wing wing-left"></span>
+            <span class="moth-wing wing-right"></span>
+            <span class="moth-body"></span>
+            <span class="moth-eye eye-left"></span>
+            <span class="moth-eye eye-right"></span>
+            <span class="moth-glow"></span>
+          </div>
+          <div class="enemy-caption">
+            <span id="enemy-name" class="enemy-name">WICK</span>
+            <span id="enemy-subtitle" class="enemy-subtitle">the lantern moth</span>
+          </div>
+          <div id="enemy-roster" class="enemy-roster" aria-label="Enemies in this encounter"></div>
+          <div id="enemy-health-wrap" class="enemy-health">
+            <span>WICK</span>
+            <progress id="enemy-health" max="42" value="42" aria-label="Wick's health"></progress>
+          </div>
+        </div>
+
+        <section class="status-row" aria-label="Player status">
+          <div class="player-name"><span class="status-star">✳</span> YOU <span id="level" class="level">LV 1</span></div>
+          <div class="health-wrap">
+            <span id="health-text">28 / 28 HP</span>
+            <progress id="player-health" max="28" value="28" aria-label="Your health"></progress>
+          </div>
+          <p id="stats-status" class="bond-status">ATK 5 · DEF 0</p>
+        </section>
+        <div class="xp-row">
+          <span id="xp-text">0 / 20 XP</span>
+          <progress id="xp-progress" max="20" value="0" aria-label="Experience points"></progress>
+          <span id="gear-text">Twig knife · Leaf wrap</span>
+        </div>
+
+        <section class="dialogue-box" aria-live="polite" aria-atomic="true">
+          <span class="dialogue-mark" aria-hidden="true">✦</span>
+          <p id="dialogue">A tiny light drifts out from behind the ferns.</p>
+        </section>
+
+        <section id="attack-section" class="attack-section" aria-label="Dodge the attack" hidden>
+          <div class="attack-heading">
+            <span>WICK'S TURN</span>
+            <span id="attack-timer">DODGE THE SPARKS</span>
+          </div>
+          <canvas id="dodge-canvas" width="560" height="180" aria-label="Dodge the falling sparks using the arrow keys or direction pad"></canvas>
+          <div class="dpad" aria-label="Touch controls">
+            <button type="button" data-direction="up" aria-label="Move up">↑</button>
+            <button type="button" data-direction="left" aria-label="Move left">←</button>
+            <button type="button" data-direction="down" aria-label="Move down">↓</button>
+            <button type="button" data-direction="right" aria-label="Move right">→</button>
+          </div>
+        </section>
+
+        <section class="command-area" aria-label="Your turn">
+          <p id="turn-label" class="turn-label">WHAT WILL YOU DO?</p>
+          <div id="commands" class="commands"></div>
+        </section>
+
+        <div class="game-footer">
+          <span>DODGE WITH <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> OR THE D-PAD</span>
+          <span>LOOT · LEVEL · EXPLORE</span>
+        </div>
+      </section>
+      <p class="page-note">A small original game about choosing what kind of hero to be.</p>
+    </main>
+  </body>
+</html>

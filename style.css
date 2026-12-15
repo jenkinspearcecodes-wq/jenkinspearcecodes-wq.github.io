@@ -116,9 +116,9 @@ body {
 }
 
 .sidebar-img {
-  width: 100%;
+  width: 70%;
   max-width: 760px;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 6;
   object-fit: cover;
   display: block;
   border-radius: 16px;
